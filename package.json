@@ -1,0 +1,280 @@
+{
+  "name": "nova-qt-extension",
+  "displayName": "Nova Qt Extension",
+  "description": "Qt project management extension for VS Code with qmake, build, clean, and kit management",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "novaQt",
+          "title": "Nova Qt",
+          "icon": "resources/qt-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "novaQt": [
+        {
+          "id": "novaQtProjects",
+          "name": "Qt Projects",
+          "icon": "resources/project-icon.svg",
+          "when": "workspaceFolderCount > 0"
+        },
+        {
+          "id": "novaQtKits",
+          "name": "Kits",
+          "icon": "resources/kit-icon.svg"
+        },
+        {
+          "id": "novaQtConfig",
+          "name": "Configuration",
+          "icon": "resources/config-icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "novaQt.refreshProjects",
+        "title": "Nova Qt: Refresh Projects",
+        "category": "Nova Qt",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "novaQt.runQmake",
+        "title": "Nova Qt: Run qmake",
+        "category": "Nova Qt",
+        "icon": "$(play)"
+      },
+      {
+        "command": "novaQt.build",
+        "title": "Nova Qt: Build",
+        "category": "Nova Qt",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "novaQt.clean",
+        "title": "Nova Qt: Clean",
+        "category": "Nova Qt",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "novaQt.rebuild",
+        "title": "Nova Qt: Rebuild",
+        "category": "Nova Qt",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "novaQt.addKit",
+        "title": "Nova Qt: Add Kit",
+        "category": "Nova Qt"
+      },
+      {
+        "command": "novaQt.editKit",
+        "title": "Nova Qt: Edit Kit",
+        "category": "Nova Qt"
+      },
+      {
+        "command": "novaQt.removeKit",
+        "title": "Nova Qt: Remove Kit",
+        "category": "Nova Qt",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "novaQt.addCompiler",
+        "title": "Nova Qt: Add Compiler",
+        "category": "Nova Qt"
+      },
+      {
+        "command": "novaQt.addDebugger",
+        "title": "Nova Qt: Add Debugger",
+        "category": "Nova Qt"
+      },
+      {
+        "command": "novaQt.addQtVersion",
+        "title": "Nova Qt: Add Qt Version",
+        "category": "Nova Qt"
+      },
+      {
+        "command": "novaQt.addCMakeKit",
+        "title": "Nova Qt: Add CMake Kit",
+        "category": "Nova Qt"
+      },
+      {
+        "command": "novaQt.removeCompiler",
+        "title": "Nova Qt: Remove Compiler",
+        "category": "Nova Qt",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "novaQt.removeDebugger",
+        "title": "Nova Qt: Remove Debugger",
+        "category": "Nova Qt",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "novaQt.removeQtVersion",
+        "title": "Nova Qt: Remove Qt Version",
+        "category": "Nova Qt",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "novaQt.removeCMakeKit",
+        "title": "Nova Qt: Remove CMake Kit",
+        "category": "Nova Qt",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "novaQt.configureProject",
+        "title": "Nova Qt: Configure Project",
+        "category": "Nova Qt"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "novaQt.refreshProjects",
+          "when": "view == novaQtProjects",
+          "group": "navigation"
+        },
+        {
+          "command": "novaQt.addKit",
+          "when": "view == novaQtKits",
+          "group": "navigation",
+          "icon": "$(add)"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "novaQt.runQmake",
+          "when": "view == novaQtProjects && viewItem == qtProject",
+          "group": "actions"
+        },
+        {
+          "command": "novaQt.build",
+          "when": "view == novaQtProjects && viewItem == qtProject",
+          "group": "actions"
+        },
+        {
+          "command": "novaQt.clean",
+          "when": "view == novaQtProjects && viewItem == qtProject",
+          "group": "actions"
+        },
+        {
+          "command": "novaQt.rebuild",
+          "when": "view == novaQtProjects && viewItem == qtProject",
+          "group": "actions"
+        },
+        {
+          "command": "novaQt.configureProject",
+          "when": "view == novaQtProjects && viewItem == qtProject",
+          "group": "configuration"
+        },
+        {
+          "command": "novaQt.addCompiler",
+          "when": "view == novaQtConfig && viewItem == configCategory-compiler",
+          "group": "inline",
+          "icon": "$(add)"
+        },
+        {
+          "command": "novaQt.addDebugger",
+          "when": "view == novaQtConfig && viewItem == configCategory-debugger",
+          "group": "inline",
+          "icon": "$(add)"
+        },
+        {
+          "command": "novaQt.addQtVersion",
+          "when": "view == novaQtConfig && viewItem == configCategory-qtVersion",
+          "group": "inline",
+          "icon": "$(add)"
+        },
+        {
+          "command": "novaQt.addCMakeKit",
+          "when": "view == novaQtConfig && viewItem == configCategory-cmakeKit",
+          "group": "inline",
+          "icon": "$(add)"
+        },
+        {
+          "command": "novaQt.editKit",
+          "when": "view == novaQtKits && viewItem == kit",
+          "group": "inline"
+        },
+        {
+          "command": "novaQt.removeKit",
+          "when": "view == novaQtKits && viewItem == kit",
+          "group": "inline"
+        },
+        {
+          "command": "novaQt.removeCompiler",
+          "when": "view == novaQtConfig && viewItem == compiler",
+          "group": "inline",
+          "icon": "$(trash)"
+        },
+        {
+          "command": "novaQt.removeDebugger",
+          "when": "view == novaQtConfig && viewItem == debugger",
+          "group": "inline",
+          "icon": "$(trash)"
+        },
+        {
+          "command": "novaQt.removeQtVersion",
+          "when": "view == novaQtConfig && viewItem == qtVersion",
+          "group": "inline",
+          "icon": "$(trash)"
+        },
+        {
+          "command": "novaQt.removeCMakeKit",
+          "when": "view == novaQtConfig && viewItem == cmakeKit",
+          "group": "inline",
+          "icon": "$(trash)"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Nova Qt Extension",
+      "properties": {
+        "novaQt.buildSystem": {
+          "type": "string",
+          "default": "make",
+          "enum": ["make", "ninja"],
+          "enumDescriptions": [
+            "Use make as build system",
+            "Use ninja as build system"
+          ],
+          "description": "Build system to use for Qt projects"
+        },
+        "novaQt.defaultBuildDir": {
+          "type": "string",
+          "default": "build",
+          "description": "Default build directory name (relative to project root)"
+        },
+        "novaQt.projectKits": {
+          "type": "object",
+          "default": {},
+          "description": "Kit assignments for projects (internal use)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}
+
